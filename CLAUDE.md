@@ -99,3 +99,5 @@ In content files, reference images using the Liquid `relative_url` filter to han
 ## Local Development
 
 Requires Ruby and Bundler. Run `bundle exec jekyll serve` to preview locally. The `baseurl` in `_config.yml` is set to `/safv-game-filming` for GitHub Pages project sites — adjust to `""` if using a custom domain.
+
+Ruby is installed at `C:\Ruby32-x64\bin` and should be on the system PATH. If `bundle` is not found, restart the terminal or prepend manually: `export PATH="/c/Ruby32-x64/bin:$PATH"`
