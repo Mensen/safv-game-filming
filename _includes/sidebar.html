@@ -1,0 +1,17 @@
+<nav id="sidebar">
+  {% for section in site.data.sections %}
+  <div class="sidebar-section">
+    <div class="section-header open" onclick="toggleSection(this)">
+      <span class="section-icon">{{ section.icon }}</span>
+      <span class="section-label">{{ section.name }}</span>
+      <span class="chevron">&#9658;</span>
+    </div>
+    <div class="section-pages open">
+      {% assign section_docs = site.docs | where: "section", section.name | sort: "order" %}
+      {% for doc in section_docs %}
+      <a href="{{ doc.url | relative_url }}" class="page-link{% if page.url == doc.url %} active{% endif %}">{{ doc.nav_title | default: doc.title }}</a>
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+</nav>

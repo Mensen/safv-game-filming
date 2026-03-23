@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ page.title }} — {{ site.title }}</title>
+<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div id="topbar">
+  <button id="menu-toggle" title="Toggle sidebar" onclick="toggleSidebar()">
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+      <rect y="3" width="18" height="2" rx="1" fill="white"/>
+      <rect y="8" width="18" height="2" rx="1" fill="white"/>
+      <rect y="13" width="18" height="2" rx="1" fill="white"/>
+    </svg>
+  </button>
+  <div class="logo">SAFV <span>|</span> Game Filming Guidelines</div>
+  <div class="divider"></div>
+  <div class="subtitle">Swiss American Football Association &mdash; TFC Reference</div>
+</div>
+
+<!-- MAIN LAYOUT -->
+<div id="layout">
+
+  {% include sidebar.html %}
+
+  <!-- CONTENT PANEL -->
+  <main id="content">
+    <div class="page-content">
+      <h1 class="page-title">{{ page.title }}</h1>
+      <div class="page-meta">{{ page.date | date: "%d %B %Y" }} &bull; {{ page.section }}</div>
+      {{ content }}
+    </div>
+  </main>
+</div>
+
+<script src="{{ '/assets/js/main.js' | relative_url }}"></script>
+</body>
+</html>

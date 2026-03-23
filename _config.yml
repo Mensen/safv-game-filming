@@ -1,0 +1,29 @@
+# SAFV Game Filming Guidelines — Jekyll Configuration
+
+title: SAF Game Filming Guidelines
+description: Swiss American Football Association — TFC Reference
+
+# For GitHub Pages project sites, set to your repository name.
+# For custom domains or user pages (username.github.io), set to ""
+baseurl: "/safv-game-filming"
+
+markdown: kramdown
+kramdown:
+  input: GFM
+
+collections:
+  docs:
+    output: true
+    permalink: /:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: "docs"
+    values:
+      layout: default
+
+exclude:
+  - CLAUDE.md
+  - README.md
+  - index-original.html
