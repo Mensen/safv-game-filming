@@ -12,337 +12,51 @@ date: 2026-03-23
   <strong>How scoring works:</strong> Each item is scored <strong>Pass&nbsp;(2)</strong>, <strong>Marginal&nbsp;(1)</strong>, or <strong>Fail&nbsp;(0)</strong>. Tier&nbsp;1 items are compliance requirements &mdash; any Fail triggers a formal violation under Art.&nbsp;38.2c. Tier&nbsp;2 items are quality indicators reported as improvement feedback.
 </div>
 
-<!-- ============================================================ -->
-<h2>Tier 1 &mdash; Compliance</h2>
-<p>Any <strong>Fail (0)</strong> on a Tier&nbsp;1 item constitutes a <strong>Quality Deficiency</strong> or <strong>Missing Film</strong> violation under Art.&nbsp;38.2c. All seven items must score at least Marginal&nbsp;(1) for the submission to be compliant.</p>
-<!-- ============================================================ -->
+{% for tier in site.data.review_rubric.tiers %}
 
-<!-- 1. Video Quality -->
-<details class="rubric-card tier1">
+<h2>{{ tier.name }}</h2>
+<p>{{ tier.description }}</p>
+
+{% for item in tier.items %}
+<details class="rubric-card {{ tier.key }}">
   <summary class="rubric-header">
-    <span class="rubric-num">1</span>
-    <span class="rubric-title">Video Quality</span>
-    <span class="rubric-ref">Ref: <a href="{{ '/cameras/' | relative_url }}">Cameras</a>, <a href="{{ '/zoom-pan/' | relative_url }}">Zooming &amp; Panning</a></span>
+    <span class="rubric-num">{{ item.number }}</span>
+    <span class="rubric-title">{{ item.title }}</span>
+    <span class="rubric-ref">Ref:{% for ref in item.refs %} <a href="{{ '/' | append: ref.page | append: '/' | relative_url }}">{{ ref.label }}</a>{% unless forloop.last %},{% endunless %}{% endfor %}</span>
   </summary>
   <div class="rubric-body">
-    <p>The <em>effective</em> resolution of the film must be at least Full&nbsp;HD (1080p). This means the actual image detail visible on screen &mdash; not just the file&rsquo;s encoding resolution. A file may be encoded at 1080p (e.g. by Hudl) but if the source footage was captured at a lower resolution, or digital zoom was used to the point where the effective detail is far below 1080p, the film is not compliant.</p>
+    <p>{{ item.description }}</p>
     <table class="data-table rubric-criteria">
       <thead>
         <tr><th>Score</th><th>Criteria</th></tr>
       </thead>
       <tbody>
-        <tr><td><span class="score-pass">Pass (2)</span></td><td>Image is sharp at 1080p; jersey numbers and yard markers are legible; no digital zoom artefacts or pixelation.</td></tr>
-        <tr><td><span class="score-marginal">Marginal (1)</span></td><td>Effective resolution is slightly below ideal but players and numbers are still distinguishable; minor digital zoom on only a few plays.</td></tr>
-        <tr><td><span class="score-fail">Fail (0)</span></td><td>Image is visibly low-resolution or heavily pixelated (e.g. from excessive digital zoom); jersey numbers unreadable; players are indistinct.</td></tr>
+        <tr><td><span class="score-pass">Pass (2)</span></td><td>{{ item.criteria.pass }}</td></tr>
+        <tr><td><span class="score-marginal">Marginal (1)</span></td><td>{{ item.criteria.marginal }}</td></tr>
+        <tr><td><span class="score-fail">Fail (0)</span></td><td>{{ item.criteria.fail }}</td></tr>
       </tbody>
     </table>
+    {% if item.notes %}{% for note in item.notes %}
     <div class="callout" style="margin-top: 12px;">
-      <strong>Note on digital zoom:</strong> Digital zoom enlarges pixels rather than capturing more detail. If the camera zooms past its optical range, the resulting footage may be encoded at 1080p but contain far less actual detail. This is assessed as an effective resolution issue, not separately.
+      <strong>{% if note.title %}{{ note.title }}:{% elsif note.type == 'escalation' %}Escalation:{% endif %}</strong> {{ note.text }}
     </div>
+    {% endfor %}{% endif %}
     <div class="rubric-notes">
       <p><strong>Notes / Screenshots:</strong></p>
       <div class="rubric-notes-placeholder"></div>
     </div>
   </div>
 </details>
+{% endfor %}
+{% endfor %}
 
-<!-- 2. Play Coverage -->
-<details class="rubric-card tier1">
-  <summary class="rubric-header">
-    <span class="rubric-num">2</span>
-    <span class="rubric-title">Play Coverage</span>
-    <span class="rubric-ref">Ref: <a href="{{ '/film-compliance/' | relative_url }}">Film Compliance</a></span>
-  </summary>
-  <div class="rubric-body">
-    <p>At least 80% of plays (snap to whistle) must be captured. Since exact play counts may not be available, assess based on observable evidence: total clip count vs. expected plays (~120&ndash;140 typical), obvious gaps such as missing entire drives or special-teams plays, and whether the first clip appears mid-drive (suggesting missed earlier plays).</p>
-    <table class="data-table rubric-criteria">
-      <thead>
-        <tr><th>Score</th><th>Criteria</th></tr>
-      </thead>
-      <tbody>
-        <tr><td><span class="score-pass">Pass (2)</span></td><td>Clip count is consistent with a full game; no evidence of missing drives or special teams plays.</td></tr>
-        <tr><td><span class="score-marginal">Marginal (1)</span></td><td>A few isolated gaps are apparent (e.g. film starts mid-drive, or 1&ndash;2 short stretches missing), but the majority of the game is captured.</td></tr>
-        <tr><td><span class="score-fail">Fail (0)</span></td><td>Significant portions missing &mdash; entire quarters, drives, or special teams sequences absent. Clip count is well below expected play count.</td></tr>
-      </tbody>
-    </table>
-    <div class="rubric-notes">
-      <p><strong>Notes / Screenshots:</strong></p>
-      <div class="rubric-notes-placeholder"></div>
-    </div>
-  </div>
-</details>
+<!-- Scoring Summary -->
+{% assign t1 = site.data.review_rubric.tiers[0] %}
+{% assign t2 = site.data.review_rubric.tiers[1] %}
+{% assign t1_max = t1.items | size | times: 2 %}
+{% assign t2_max = t2.items | size | times: 2 %}
 
-<!-- 3. Camera Angle -->
-<details class="rubric-card tier1">
-  <summary class="rubric-header">
-    <span class="rubric-num">3</span>
-    <span class="rubric-title">Camera Angle (Yard-Line Box Ratio)</span>
-    <span class="rubric-ref">Ref: <a href="{{ '/field-planning/' | relative_url }}">Field Planning</a>, <a href="{{ '/examples/' | relative_url }}">Examples #2</a></span>
-  </summary>
-  <div class="rubric-body">
-    <p>The camera must be elevated enough to achieve at least a 30&deg; viewing angle. The practical test is the <strong>yard-line box</strong>: the rectangle formed by the sideline and two adjacent yard lines. A taller box means a better angle; a squashed box means the camera is too low or too far.</p>
-    <table class="data-table rubric-criteria">
-      <thead>
-        <tr><th>Score</th><th>Criteria</th></tr>
-      </thead>
-      <tbody>
-        <tr><td><span class="score-pass">Pass (2)</span></td><td>Yard-line box is clearly taller than wide; offensive and defensive lines easily distinguishable on the same yard line.</td></tr>
-        <tr><td><span class="score-marginal">Marginal (1)</span></td><td>Yard-line box is roughly square; some difficulty separating players on the line of scrimmage.</td></tr>
-        <tr><td><span class="score-fail">Fail (0)</span></td><td>Yard-line box is squashed/wide; players on the line of scrimmage overlap and are indistinguishable.</td></tr>
-      </tbody>
-    </table>
-    <div class="rubric-notes">
-      <p><strong>Notes / Screenshots:</strong></p>
-      <div class="rubric-notes-placeholder"></div>
-    </div>
-  </div>
-</details>
-
-<!-- 4. Yard Markers -->
-<details class="rubric-card tier1">
-  <summary class="rubric-header">
-    <span class="rubric-num">4</span>
-    <span class="rubric-title">Yard Markers Visible</span>
-    <span class="rubric-ref">Ref: <a href="{{ '/field-planning/' | relative_url }}">Field Planning</a>, <a href="{{ '/examples/' | relative_url }}">Examples #3</a></span>
-  </summary>
-  <div class="rubric-body">
-    <p>At least one sideline with yard markers must be visible and legible to enable accurate game breakdown and field position analysis. Since framing may shift between plays, assess across the full game, not a single clip.</p>
-    <table class="data-table rubric-criteria">
-      <thead>
-        <tr><th>Score</th><th>Criteria</th></tr>
-      </thead>
-      <tbody>
-        <tr><td><span class="score-pass">Pass (2)</span></td><td>Yard markers clearly legible on the large majority of plays (&gt;90%); first-down chains visible when in frame.</td></tr>
-        <tr><td><span class="score-marginal">Marginal (1)</span></td><td>Yard markers visible but intermittently unreadable (due to distance, lighting, or framing shifts) on a noticeable portion of plays.</td></tr>
-        <tr><td><span class="score-fail">Fail (0)</span></td><td>Yard markers absent or unreadable on the majority of plays; field position cannot be reliably determined.</td></tr>
-      </tbody>
-    </table>
-    <div class="rubric-notes">
-      <p><strong>Notes / Screenshots:</strong></p>
-      <div class="rubric-notes-placeholder"></div>
-    </div>
-  </div>
-</details>
-
-<!-- 5. Sideline Position -->
-<details class="rubric-card tier1">
-  <summary class="rubric-header">
-    <span class="rubric-num">5</span>
-    <span class="rubric-title">Sideline Position</span>
-    <span class="rubric-ref">Ref: <a href="{{ '/field-planning/' | relative_url }}">Field Planning</a>, <a href="{{ '/examples/' | relative_url }}">Examples #1</a></span>
-  </summary>
-  <div class="rubric-body">
-    <p>The camera should be positioned at or near the 50-yard line to provide a balanced view of the field. Filming from deep in one half biases the angle and limits visibility of the far side.</p>
-    <table class="data-table rubric-criteria">
-      <thead>
-        <tr><th>Score</th><th>Criteria</th></tr>
-      </thead>
-      <tbody>
-        <tr><td><span class="score-pass">Pass (2)</span></td><td>Camera positioned between the 40-yard lines (40&ndash;50&ndash;40); balanced view of both halves of the field.</td></tr>
-        <tr><td><span class="score-marginal">Marginal (1)</span></td><td>Camera positioned between the 20- and 40-yard lines; some framing bias but most plays adequately visible.</td></tr>
-        <tr><td><span class="score-fail">Fail (0)</span></td><td>Camera positioned inside the 20-yard line or near an endzone; significant framing bias, far-side action poorly captured.</td></tr>
-      </tbody>
-    </table>
-    <div class="rubric-notes">
-      <p><strong>Notes / Screenshots:</strong></p>
-      <div class="rubric-notes-placeholder"></div>
-    </div>
-  </div>
-</details>
-
-<!-- 6. Obstruction-Free View -->
-<details class="rubric-card tier1">
-  <summary class="rubric-header">
-    <span class="rubric-num">6</span>
-    <span class="rubric-title">Obstruction-Free View</span>
-    <span class="rubric-ref">Ref: <a href="{{ '/field-planning/' | relative_url }}">Field Planning</a>, <a href="{{ '/examples/' | relative_url }}">Examples #6</a></span>
-  </summary>
-  <div class="rubric-body">
-    <p>The camera view must not be persistently blocked by sideline tents, equipment, personnel, goal posts, or safety nets. Obstructions directly impact the ability of opposing clubs to analyse the game.</p>
-    <table class="data-table rubric-criteria">
-      <thead>
-        <tr><th>Score</th><th>Criteria</th></tr>
-      </thead>
-      <tbody>
-        <tr><td><span class="score-pass">Pass (2)</span></td><td>Clear, unobstructed view of the field on all plays.</td></tr>
-        <tr><td><span class="score-marginal">Marginal (1)</span></td><td>Occasional minor obstruction (person walking past, sideline tent edge) on a small number of plays (&le;5).</td></tr>
-        <tr><td><span class="score-fail">Fail (0)</span></td><td>Persistent obstruction blocking a portion of the field view on many plays throughout the game.</td></tr>
-      </tbody>
-    </table>
-    <div class="rubric-notes">
-      <p><strong>Notes / Screenshots:</strong></p>
-      <div class="rubric-notes-placeholder"></div>
-    </div>
-  </div>
-</details>
-
-<!-- 7. Submission Deadline -->
-<details class="rubric-card tier1">
-  <summary class="rubric-header">
-    <span class="rubric-num">7</span>
-    <span class="rubric-title">Submission Deadline</span>
-    <span class="rubric-ref">Ref: <a href="{{ '/film-compliance/' | relative_url }}">Film Compliance</a></span>
-  </summary>
-  <div class="rubric-body">
-    <p>Game film must be uploaded and made available to SAFV and all league teams within <strong>26 hours of kickoff</strong>. Late submission is a separate violation category under Art.&nbsp;38.2c.</p>
-    <table class="data-table rubric-criteria">
-      <thead>
-        <tr><th>Score</th><th>Criteria</th></tr>
-      </thead>
-      <tbody>
-        <tr><td><span class="score-pass">Pass (2)</span></td><td>Film uploaded well within the 26-hour window.</td></tr>
-        <tr><td><span class="score-marginal">Marginal (1)</span></td><td>Film uploaded within 26 hours but very close to the deadline.</td></tr>
-        <tr><td><span class="score-fail">Fail (0)</span></td><td>Film uploaded after the 26-hour deadline, or not uploaded at all.</td></tr>
-      </tbody>
-    </table>
-    <div class="rubric-notes">
-      <p><strong>Notes / Screenshots:</strong></p>
-      <div class="rubric-notes-placeholder"></div>
-    </div>
-  </div>
-</details>
-
-<!-- ============================================================ -->
-<h2>Tier 2 &mdash; Quality</h2>
-<p>These items reflect strong recommendations from the guidelines. A Fail here does not trigger a formal violation, but findings are reported to the club as improvement feedback. Persistent issues across multiple games may be escalated.</p>
-<!-- ============================================================ -->
-
-<!-- 8. Camera Movement During Play -->
-<details class="rubric-card tier2">
-  <summary class="rubric-header">
-    <span class="rubric-num">8</span>
-    <span class="rubric-title">Camera Movement During Play</span>
-    <span class="rubric-ref">Ref: <a href="{{ '/zoom-pan/' | relative_url }}">Zooming &amp; Panning</a>, <a href="{{ '/examples/' | relative_url }}">Examples #4</a></span>
-  </summary>
-  <div class="rubric-body">
-    <p>All camera movement (panning, zooming) must occur during dead balls only. Movement during live play causes image tearing and renders frame-by-frame coaching analysis useless.</p>
-    <table class="data-table rubric-criteria">
-      <thead>
-        <tr><th>Score</th><th>Criteria</th></tr>
-      </thead>
-      <tbody>
-        <tr><td><span class="score-pass">Pass (2)</span></td><td>No camera movement between snap and whistle on any play.</td></tr>
-        <tr><td><span class="score-marginal">Marginal (1)</span></td><td>Movement on &le;3 plays (isolated incidents); no image tearing on critical plays (scores, turnovers).</td></tr>
-        <tr><td><span class="score-fail">Fail (0)</span></td><td>Movement on &gt;3 plays, or movement during a scoring play or turnover; visible image tearing.</td></tr>
-      </tbody>
-    </table>
-    <div class="callout">
-      <strong>Escalation:</strong> Persistent Fail scores on this item across multiple games may be escalated to a Quality Deficiency finding, as constant camera movement fundamentally undermines the analytical value of the film.
-    </div>
-    <div class="rubric-notes">
-      <p><strong>Notes / Screenshots:</strong></p>
-      <div class="rubric-notes-placeholder"></div>
-    </div>
-  </div>
-</details>
-
-<!-- 9. Frame Stability -->
-<details class="rubric-card tier2">
-  <summary class="rubric-header">
-    <span class="rubric-num">9</span>
-    <span class="rubric-title">Frame Stability</span>
-    <span class="rubric-ref">Ref: <a href="{{ '/tripods/' | relative_url }}">Tripods &amp; Stabilisers</a></span>
-  </summary>
-  <div class="rubric-body">
-    <p>The image should be steady throughout the game. Shake from wind, unstable surfaces, or inadequate tripods degrades the viewing and analysis experience.</p>
-    <table class="data-table rubric-criteria">
-      <thead>
-        <tr><th>Score</th><th>Criteria</th></tr>
-      </thead>
-      <tbody>
-        <tr><td><span class="score-pass">Pass (2)</span></td><td>Steady image throughout; no visible shake.</td></tr>
-        <tr><td><span class="score-marginal">Marginal (1)</span></td><td>Occasional minor shake (wind gusts, bumps) but does not impair play readability.</td></tr>
-        <tr><td><span class="score-fail">Fail (0)</span></td><td>Persistent shake throughout the game; impairs ability to track players and read formations.</td></tr>
-      </tbody>
-    </table>
-    <div class="rubric-notes">
-      <p><strong>Notes / Screenshots:</strong></p>
-      <div class="rubric-notes-placeholder"></div>
-    </div>
-  </div>
-</details>
-
-<!-- 10. Clip Hygiene & Integrity -->
-<details class="rubric-card tier2">
-  <summary class="rubric-header">
-    <span class="rubric-num">10</span>
-    <span class="rubric-title">Clip Hygiene &amp; Integrity</span>
-    <span class="rubric-ref">Ref: <a href="{{ '/sns-continuous/' | relative_url }}">Stop &amp; Start vs Continuous</a>, <a href="{{ '/examples/' | relative_url }}">Examples #8</a></span>
-  </summary>
-  <div class="rubric-body">
-    <p>Clips should be clean and well-trimmed. Test clips, corrupt files, and excessively long pre-snap phases waste analyst time and distort play-count statistics. A typical play clip runs approximately 10 seconds (including ~1s pre-snap and ~1s post-whistle).</p>
-    <table class="data-table rubric-criteria">
-      <thead>
-        <tr><th>Score</th><th>Criteria</th></tr>
-      </thead>
-      <tbody>
-        <tr><td><span class="score-pass">Pass (2)</span></td><td>No test clips or corrupt files; clips start ~1s before snap; clip count matches expected play count; no anomalously short or long clips.</td></tr>
-        <tr><td><span class="score-marginal">Marginal (1)</span></td><td>A few test clips present, or several clips with excessive pre-snap time (20s+), or minor clip-count discrepancy. No corrupt or broken files.</td></tr>
-        <tr><td><span class="score-fail">Fail (0)</span></td><td>Numerous test/irrelevant clips, corrupt files present, or clip count significantly misrepresents the number of actual plays.</td></tr>
-      </tbody>
-    </table>
-    <div class="rubric-notes">
-      <p><strong>Notes / Screenshots:</strong></p>
-      <div class="rubric-notes-placeholder"></div>
-    </div>
-  </div>
-</details>
-
-<!-- 11. Player Separation -->
-<details class="rubric-card tier2">
-  <summary class="rubric-header">
-    <span class="rubric-num">11</span>
-    <span class="rubric-title">Player Separation</span>
-    <span class="rubric-ref">Ref: <a href="{{ '/field-planning/' | relative_url }}">Field Planning</a>, <a href="{{ '/examples/' | relative_url }}">Examples #2</a></span>
-  </summary>
-  <div class="rubric-body">
-    <p>Individual players should be distinguishable and formations readable. This is closely related to camera angle (item&nbsp;3) but also affected by zoom level and distance from the sideline.</p>
-    <table class="data-table rubric-criteria">
-      <thead>
-        <tr><th>Score</th><th>Criteria</th></tr>
-      </thead>
-      <tbody>
-        <tr><td><span class="score-pass">Pass (2)</span></td><td>Individual players clearly distinguishable; offensive and defensive formations are readable.</td></tr>
-        <tr><td><span class="score-marginal">Marginal (1)</span></td><td>Players distinguishable but formations require effort to read (e.g. slightly low angle or too far from sideline).</td></tr>
-        <tr><td><span class="score-fail">Fail (0)</span></td><td>Players overlap significantly; formations unreadable; individual assignments cannot be evaluated.</td></tr>
-      </tbody>
-    </table>
-    <div class="rubric-notes">
-      <p><strong>Notes / Screenshots:</strong></p>
-      <div class="rubric-notes-placeholder"></div>
-    </div>
-  </div>
-</details>
-
-<!-- 12. Clip Consistency -->
-<details class="rubric-card tier2">
-  <summary class="rubric-header">
-    <span class="rubric-num">12</span>
-    <span class="rubric-title">Clip Consistency</span>
-    <span class="rubric-ref">Ref: <a href="{{ '/equip-prep/' | relative_url }}">Equipment Preparation</a></span>
-  </summary>
-  <div class="rubric-body">
-    <p>Quality and framing should be consistent across the entire game. Mid-game changes (camera repositioned, settings changed, battery swap gaps) create uneven film that is harder to analyse.</p>
-    <table class="data-table rubric-criteria">
-      <thead>
-        <tr><th>Score</th><th>Criteria</th></tr>
-      </thead>
-      <tbody>
-        <tr><td><span class="score-pass">Pass (2)</span></td><td>Uniform quality and framing across all four quarters; no unexplained gaps or changes.</td></tr>
-        <tr><td><span class="score-marginal">Marginal (1)</span></td><td>Minor quality variation (e.g. natural lighting change, brief gap at halftime) but no structural issues.</td></tr>
-        <tr><td><span class="score-fail">Fail (0)</span></td><td>Significant quality drops mid-game &mdash; camera repositioned, settings visibly changed, or extended gap from equipment issues.</td></tr>
-      </tbody>
-    </table>
-    <div class="rubric-notes">
-      <p><strong>Notes / Screenshots:</strong></p>
-      <div class="rubric-notes-placeholder"></div>
-    </div>
-  </div>
-</details>
-
-<!-- ============================================================ -->
 <h2>Scoring Summary</h2>
-<!-- ============================================================ -->
 
 <table class="data-table">
   <thead>
@@ -350,17 +64,17 @@ date: 2026-03-23
   </thead>
   <tbody>
     <tr>
-      <td><strong>Tier 1 &mdash; Compliance</strong></td>
-      <td>Items 1&ndash;7</td>
-      <td>___ / 14</td>
-      <td>14</td>
+      <td><strong>{{ t1.name }}</strong></td>
+      <td>Items {{ t1.items.first.number }}&ndash;{{ t1.items.last.number }}</td>
+      <td>___ / {{ t1_max }}</td>
+      <td>{{ t1_max }}</td>
       <td>Any item scoring <strong>0</strong> = Non-Compliant</td>
     </tr>
     <tr>
-      <td><strong>Tier 2 &mdash; Quality</strong></td>
-      <td>Items 8&ndash;12</td>
-      <td>___ / 10</td>
-      <td>10</td>
+      <td><strong>{{ t2.name }}</strong></td>
+      <td>Items {{ t2.items.first.number }}&ndash;{{ t2.items.last.number }}</td>
+      <td>___ / {{ t2_max }}</td>
+      <td>{{ t2_max }}</td>
       <td>Advisory &mdash; reported as improvement feedback</td>
     </tr>
   </tbody>
@@ -373,9 +87,12 @@ date: 2026-03-23
     <tr><th>Result</th><th>Condition</th></tr>
   </thead>
   <tbody>
-    <tr><td><span class="score-pass"><strong>Compliant</strong></span></td><td>All Tier&nbsp;1 items &ge;1 <em>and</em> Tier&nbsp;2 total &ge;7</td></tr>
-    <tr><td><span class="score-marginal"><strong>Compliant with Recommendations</strong></span></td><td>All Tier&nbsp;1 items &ge;1 <em>and</em> Tier&nbsp;2 total &lt;7</td></tr>
-    <tr><td><span class="score-fail"><strong>Non-Compliant</strong></span></td><td>Any Tier&nbsp;1 item = 0</td></tr>
+    {% for t in site.data.review_rubric.thresholds %}
+    <tr>
+      <td><strong>{{ t[1].label }}</strong></td>
+      <td>{{ t[1].condition }}</td>
+    </tr>
+    {% endfor %}
   </tbody>
 </table>
 
@@ -385,5 +102,5 @@ date: 2026-03-23
 </div>
 
 <div class="callout-info callout" style="margin-top: 24px;">
-  <strong>Violation categories reminder (Art.&nbsp;38.2c):</strong> A Non-Compliant result based on the deadline item (item&nbsp;7) is classified as <em>Late Submission</em>. A result based on play coverage (item&nbsp;2) falling below 80% is classified as <em>Missing Film</em>. All other Non-Compliant results are classified as <em>Quality Deficiency</em>. Each category is tracked independently; counts reset each season.
+  <strong>Violation categories reminder (Art.&nbsp;38.2c):</strong> A Non-Compliant result based on the deadline item (item&nbsp;{{ site.data.review_rubric.violation_categories.late_submission.trigger_item }}) is classified as <em>Late Submission</em>. A result based on play coverage (item&nbsp;{{ site.data.review_rubric.violation_categories.missing_film.trigger_item }}) falling below 80% is classified as <em>Missing Film</em>. All other Non-Compliant results are classified as <em>Quality Deficiency</em>. Each category is tracked independently; counts reset each season.
 </div>

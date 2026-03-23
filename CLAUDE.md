@@ -14,6 +14,7 @@ safv-game-filming/
   _layouts/default.html    # Page shell (topbar, sidebar, content area)
   _includes/sidebar.html   # Auto-generated sidebar from page front matter
   _data/sections.yml       # Section names + icons (sidebar order)
+  _data/review_rubric.yml  # Structured rubric data (source of truth)
   _docs/                   # All content pages (collection)
     purpose.md
     stakeholders.html
@@ -30,7 +31,10 @@ safv-game-filming/
     livestream.md
     sharing-data.html
     film-compliance.md
+    review-checklist.html   # Renders from _data/review_rubric.yml via Liquid
     examples.html
+  api/
+    review-rubric.json      # Auto-generated JSON endpoint (from review_rubric.yml)
   assets/
     css/style.css           # All styles (extracted from original)
     js/main.js              # Sidebar toggle, section collapse, keyboard nav
@@ -67,7 +71,7 @@ Pages are either `.md` (Markdown with inline HTML for custom components) or `.ht
 | Equipment | Overview, Cameras, Tripods & Stabilisers, Artificial Intelligence |
 | Preparation | Field Planning, Equipment Preparation |
 | Filming Techniques | Stop & Start vs Continuous, Zooming & Panning, Endzone Angle, Live Game Viewing, Livestream Setup |
-| Post-Game Procedures | Sharing Game Data, Film Compliance & Deadlines |
+| Post-Game Procedures | Sharing Game Data, Film Compliance & Deadlines, Review Checklist |
 | Examples | Common Issues (9 annotated examples) |
 
 ### Image Paths

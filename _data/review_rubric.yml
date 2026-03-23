@@ -1,0 +1,329 @@
+# Film Review Rubric — structured data for Art. 38.2 compliance reviews
+# Source of truth consumed by both the Jekyll checklist page and external apps.
+
+scoring:
+  pass: 2
+  marginal: 1
+  fail: 0
+
+thresholds:
+  compliant:
+    label: Compliant
+    condition: "All Tier 1 items >= 1 and Tier 2 total >= 7"
+    tier1_min_per_item: 1
+    tier2_min_total: 7
+  compliant_with_recommendations:
+    label: Compliant with Recommendations
+    condition: "All Tier 1 items >= 1 and Tier 2 total < 7"
+    tier1_min_per_item: 1
+    tier2_max_total: 6
+  non_compliant:
+    label: Non-Compliant
+    condition: "Any Tier 1 item = 0"
+    tier1_any_zero: true
+
+violation_categories:
+  late_submission:
+    trigger_item: 7
+    label: Late Submission
+    article: "Art. 38.2c"
+  missing_film:
+    trigger_item: 2
+    label: Missing Film
+    article: "Art. 38.2c"
+  quality_deficiency:
+    trigger_items: [1, 3, 4, 5, 6]
+    label: Quality Deficiency
+    article: "Art. 38.2c"
+
+tiers:
+  - key: tier1
+    name: "Tier 1 — Compliance"
+    description: >
+      Any Fail (0) on a Tier 1 item constitutes a Quality Deficiency or
+      Missing Film violation under Art. 38.2c. All seven items must score
+      at least Marginal (1) for the submission to be compliant.
+    items:
+      - number: 1
+        title: Video Quality
+        refs:
+          - label: Cameras
+            page: cameras
+          - label: Zooming & Panning
+            page: zoom-pan
+        description: >
+          The effective resolution of the film must be at least Full HD (1080p).
+          This means the actual image detail visible on screen — not just the
+          file's encoding resolution. A file may be encoded at 1080p (e.g. by
+          Hudl) but if the source footage was captured at a lower resolution,
+          or digital zoom was used to the point where the effective detail is
+          far below 1080p, the film is not compliant.
+        criteria:
+          pass: >
+            Image is sharp at 1080p; jersey numbers and yard markers are
+            legible; no digital zoom artefacts or pixelation.
+          marginal: >
+            Effective resolution is slightly below ideal but players and
+            numbers are still distinguishable; minor digital zoom on only
+            a few plays.
+          fail: >
+            Image is visibly low-resolution or heavily pixelated (e.g. from
+            excessive digital zoom); jersey numbers unreadable; players are
+            indistinct.
+        notes:
+          - type: callout
+            title: "Note on digital zoom"
+            text: >
+              Digital zoom enlarges pixels rather than capturing more detail.
+              If the camera zooms past its optical range, the resulting footage
+              may be encoded at 1080p but contain far less actual detail. This
+              is assessed as an effective resolution issue, not separately.
+
+      - number: 2
+        title: Play Coverage
+        refs:
+          - label: Film Compliance
+            page: film-compliance
+        description: >
+          At least 80% of plays (snap to whistle) must be captured. Since exact
+          play counts may not be available, assess based on observable evidence:
+          total clip count vs. expected plays (~120–140 typical), obvious gaps
+          such as missing entire drives or special-teams plays, and whether the
+          first clip appears mid-drive (suggesting missed earlier plays).
+        criteria:
+          pass: >
+            Clip count is consistent with a full game; no evidence of missing
+            drives or special teams plays.
+          marginal: >
+            A few isolated gaps are apparent (e.g. film starts mid-drive, or
+            1–2 short stretches missing), but the majority of the game is
+            captured.
+          fail: >
+            Significant portions missing — entire quarters, drives, or special
+            teams sequences absent. Clip count is well below expected play count.
+
+      - number: 3
+        title: Camera Angle (Yard-Line Box Ratio)
+        refs:
+          - label: Field Planning
+            page: field-planning
+          - label: "Examples #2"
+            page: examples
+        description: >
+          The camera must be elevated enough to achieve at least a 30° viewing
+          angle. The practical test is the yard-line box: the rectangle formed
+          by the sideline and two adjacent yard lines. A taller box means a
+          better angle; a squashed box means the camera is too low or too far.
+        criteria:
+          pass: >
+            Yard-line box is clearly taller than wide; offensive and defensive
+            lines easily distinguishable on the same yard line.
+          marginal: >
+            Yard-line box is roughly square; some difficulty separating players
+            on the line of scrimmage.
+          fail: >
+            Yard-line box is squashed/wide; players on the line of scrimmage
+            overlap and are indistinguishable.
+
+      - number: 4
+        title: Yard Markers Visible
+        refs:
+          - label: Field Planning
+            page: field-planning
+          - label: "Examples #3"
+            page: examples
+        description: >
+          At least one sideline with yard markers must be visible and legible
+          to enable accurate game breakdown and field position analysis. Since
+          framing may shift between plays, assess across the full game, not a
+          single clip.
+        criteria:
+          pass: >
+            Yard markers clearly legible on the large majority of plays (>90%);
+            first-down chains visible when in frame.
+          marginal: >
+            Yard markers visible but intermittently unreadable (due to distance,
+            lighting, or framing shifts) on a noticeable portion of plays.
+          fail: >
+            Yard markers absent or unreadable on the majority of plays; field
+            position cannot be reliably determined.
+
+      - number: 5
+        title: Sideline Position
+        refs:
+          - label: Field Planning
+            page: field-planning
+          - label: "Examples #1"
+            page: examples
+        description: >
+          The camera should be positioned at or near the 50-yard line to
+          provide a balanced view of the field. Filming from deep in one half
+          biases the angle and limits visibility of the far side.
+        criteria:
+          pass: >
+            Camera positioned between the 40-yard lines (40–50–40); balanced
+            view of both halves of the field.
+          marginal: >
+            Camera positioned between the 20- and 40-yard lines; some framing
+            bias but most plays adequately visible.
+          fail: >
+            Camera positioned inside the 20-yard line or near an endzone;
+            significant framing bias, far-side action poorly captured.
+
+      - number: 6
+        title: Obstruction-Free View
+        refs:
+          - label: Field Planning
+            page: field-planning
+          - label: "Examples #6"
+            page: examples
+        description: >
+          The camera view must not be persistently blocked by sideline tents,
+          equipment, personnel, goal posts, or safety nets. Obstructions
+          directly impact the ability of opposing clubs to analyse the game.
+        criteria:
+          pass: >
+            Clear, unobstructed view of the field on all plays.
+          marginal: >
+            Occasional minor obstruction (person walking past, sideline tent
+            edge) on a small number of plays (5 or fewer).
+          fail: >
+            Persistent obstruction blocking a portion of the field view on
+            many plays throughout the game.
+
+      - number: 7
+        title: Submission Deadline
+        refs:
+          - label: Film Compliance
+            page: film-compliance
+        description: >
+          Game film must be uploaded and made available to SAFV and all league
+          teams within 26 hours of kickoff. Late submission is a separate
+          violation category under Art. 38.2c.
+        criteria:
+          pass: >
+            Film uploaded well within the 26-hour window.
+          marginal: >
+            Film uploaded within 26 hours but very close to the deadline.
+          fail: >
+            Film uploaded after the 26-hour deadline, or not uploaded at all.
+
+  - key: tier2
+    name: "Tier 2 — Quality"
+    description: >
+      These items reflect strong recommendations from the guidelines. A Fail
+      here does not trigger a formal violation, but findings are reported to
+      the club as improvement feedback. Persistent issues across multiple
+      games may be escalated.
+    items:
+      - number: 8
+        title: Camera Movement During Play
+        refs:
+          - label: Zooming & Panning
+            page: zoom-pan
+          - label: "Examples #4"
+            page: examples
+        description: >
+          All camera movement (panning, zooming) must occur during dead balls
+          only. Movement during live play causes image tearing and renders
+          frame-by-frame coaching analysis useless.
+        criteria:
+          pass: >
+            No camera movement between snap and whistle on any play.
+          marginal: >
+            Movement on 3 or fewer plays (isolated incidents); no image tearing
+            on critical plays (scores, turnovers).
+          fail: >
+            Movement on more than 3 plays, or movement during a scoring play
+            or turnover; visible image tearing.
+        notes:
+          - type: escalation
+            text: >
+              Persistent Fail scores on this item across multiple games may be
+              escalated to a Quality Deficiency finding, as constant camera
+              movement fundamentally undermines the analytical value of the film.
+
+      - number: 9
+        title: Frame Stability
+        refs:
+          - label: Tripods & Stabilisers
+            page: tripods
+        description: >
+          The image should be steady throughout the game. Shake from wind,
+          unstable surfaces, or inadequate tripods degrades the viewing and
+          analysis experience.
+        criteria:
+          pass: >
+            Steady image throughout; no visible shake.
+          marginal: >
+            Occasional minor shake (wind gusts, bumps) but does not impair
+            play readability.
+          fail: >
+            Persistent shake throughout the game; impairs ability to track
+            players and read formations.
+
+      - number: 10
+        title: Clip Hygiene & Integrity
+        refs:
+          - label: Stop & Start vs Continuous
+            page: sns-continuous
+          - label: "Examples #8"
+            page: examples
+        description: >
+          Clips should be clean and well-trimmed. Test clips, corrupt files,
+          and excessively long pre-snap phases waste analyst time and distort
+          play-count statistics. A typical play clip runs approximately
+          10 seconds (including ~1s pre-snap and ~1s post-whistle).
+        criteria:
+          pass: >
+            No test clips or corrupt files; clips start ~1s before snap; clip
+            count matches expected play count; no anomalously short or long clips.
+          marginal: >
+            A few test clips present, or several clips with excessive pre-snap
+            time (20s+), or minor clip-count discrepancy. No corrupt or broken
+            files.
+          fail: >
+            Numerous test/irrelevant clips, corrupt files present, or clip count
+            significantly misrepresents the number of actual plays.
+
+      - number: 11
+        title: Player Separation
+        refs:
+          - label: Field Planning
+            page: field-planning
+          - label: "Examples #2"
+            page: examples
+        description: >
+          Individual players should be distinguishable and formations readable.
+          This is closely related to camera angle (item 3) but also affected
+          by zoom level and distance from the sideline.
+        criteria:
+          pass: >
+            Individual players clearly distinguishable; offensive and defensive
+            formations are readable.
+          marginal: >
+            Players distinguishable but formations require effort to read
+            (e.g. slightly low angle or too far from sideline).
+          fail: >
+            Players overlap significantly; formations unreadable; individual
+            assignments cannot be evaluated.
+
+      - number: 12
+        title: Clip Consistency
+        refs:
+          - label: Equipment Preparation
+            page: equip-prep
+        description: >
+          Quality and framing should be consistent across the entire game.
+          Mid-game changes (camera repositioned, settings changed, battery
+          swap gaps) create uneven film that is harder to analyse.
+        criteria:
+          pass: >
+            Uniform quality and framing across all four quarters; no
+            unexplained gaps or changes.
+          marginal: >
+            Minor quality variation (e.g. natural lighting change, brief gap
+            at halftime) but no structural issues.
+          fail: >
+            Significant quality drops mid-game — camera repositioned, settings
+            visibly changed, or extended gap from equipment issues.
